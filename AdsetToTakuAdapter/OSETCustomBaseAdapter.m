@@ -74,6 +74,10 @@ static NSNumber *OSETBidPrice(id value) {
 + (NSMutableDictionary *)getWinInfoResult:(ATBidWinLossResult *)result {
     NSMutableDictionary *info = [NSMutableDictionary dictionary];
     NSNumber *price = OSETBidPrice(result.winPrice);
+    // 部分 Taku 版本仅在扩展字典中提供竞胜价，避免漏传后回退到 SDK 原价。
+    if (!price && [result.userInfoDic isKindOfClass:NSDictionary.class]) {
+        price = OSETBidPrice(result.userInfoDic[kATWinLossAdTypekeyWinPrice]);
+    }
     if (price && price.integerValue > 0) info[OSETBiddingInfoBiddingPriceKey] = @(price.integerValue);
     // 平台回调沿用出价时声明的人民币分；未知二价按0传入SDK。
     info[@"secondPrice"] = OSETBidPrice(result.secondPrice) ?: @0;
