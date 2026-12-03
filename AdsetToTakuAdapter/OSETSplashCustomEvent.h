@@ -10,7 +10,8 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface OSETSplashCustomEvent : NSObject<OSETSplashAdDelegate>
-@property (nonatomic, strong) ATSplashAdStatusBridge * adStatusBridge;
+/// 广告状态回调桥，销毁广告时清空。
+@property (nonatomic, strong, nullable) ATSplashAdStatusBridge * adStatusBridge;
 
 @property (nonatomic, strong,nullable) UIView *splashView;
 

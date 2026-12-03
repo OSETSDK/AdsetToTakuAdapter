@@ -11,7 +11,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface OSETNativeCustomEvent :NSObject<OSETNativeAdDelegate,OSETNativeDataAdDelegate,OSETNativeAdRendererDelegate>
 
-@property (nonatomic,strong) ATNativeAdStatusBridge *adStatusBridge;
+/// 广告状态回调桥，销毁广告时清空。
+@property (nonatomic, strong, nullable) ATNativeAdStatusBridge *adStatusBridge;
 
 @property (nonatomic, strong) ATAdMediationArgument *adMediationArgument;
 

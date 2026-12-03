@@ -11,7 +11,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface OSETRewardedVideoCustomEvent :  NSObject<OSETRewardVideoAdDelegate>
 
-@property (nonatomic, strong) ATRewardedAdStatusBridge * adStatusBridge;
+/// 广告状态回调桥，销毁广告时清空。
+@property (nonatomic, strong, nullable) ATRewardedAdStatusBridge * adStatusBridge;
 
 @end
 
